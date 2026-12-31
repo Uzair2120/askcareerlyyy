@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskCareerly — Skill Matching & Explainable Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/favicon.svg" alt="AskCareerly logo" class="brand-logo" />
+      <div class="brand-title">ASKCAREERLY</div>
+    </a>
+    <nav class="nav-links" id="primaryNav">
+      <a href="index.html">Dashboard</a>
+      <a href="extract.html">Resume Upload</a>
+      <a href="match.html" class="active">Skill Matching</a>
+      <a href="compare.html">Career Comparison</a>
+      <a href="roadmap.html">Learning Roadmap</a>
+      <a href="jobs.html">Job Openings</a>
+      <a href="jobs.html#history">Analysis History</a>
+    </nav>
+    <div class="user-area">
+      <div class="user-pill">
+        <div class="avatar">HA</div>
+        <div>
+          <div class="user-name">Hamza Ahmed</div>
+          <div class="user-role">Student (FEST)</div>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">Dashboard / Skill Matching / <span>Web Development Match Analysis</span></div>
+
+    <div class="page-header">
+      <div>
+        <h1>Skill Matching & Explainable Career Score</h1>
+        <p>Comparing <strong>resume_hamza_cs.pdf</strong> against <strong>Web Development Profile</strong> (10 Required Core Skills)</p>
+      </div>
+      <div class="course-badge">
+        Course: <strong>Final Year Project 1</strong> | Coordinator: <strong>Saira Khurram</strong> | <strong>Activity #03</strong>
+      </div>
+    </div>
+
+    <!-- Top Score + LLM Explanation -->
+    <section class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="score-header-row">
+          <div class="ring-wrap">
+            <svg width="96" height="96">
+              <circle cx="48" cy="48" r="40" stroke="#e2e8f0" stroke-width="9" fill="none" />
+              <circle cx="48" cy="48" r="40" stroke="#0d9488" stroke-width="9" fill="none"
+                stroke-dasharray="251.2" stroke-dashoffset="75.36" stroke-linecap="round" />
+            </svg>
+            <span class="ring-text">70%</span>
+          </div>
+          <div>
+            <div style="font-size:18px; font-weight:700; color:var(--text-dark); font-family:var(--font-display);">Overall Match Score</div>
+            <div style="font-size:14px; font-weight:600; color:var(--primary); margin:2px 0 8px;">7.0 / 10 Skill Points (Good Fit)</div>
+            <span class="tag" style="display:inline-block;">Formula: (Matched × 1.0 + Partial × 0.5) / 10 × 100</span>
+          </div>
+        </div>
+
+        <!-- Segmented Bar -->
+        <div style="display:flex; height:8px; border-radius:999px; overflow:hidden; gap:3px; margin-bottom:12px;">
+          <div style="width:60%; background:var(--green);"></div>
+          <div style="width:20%; background:var(--amber);"></div>
+          <div style="width:20%; background:var(--red);"></div>
+        </div>
+
+        <div class="score-breakdown-row">
+          <div><strong style="color:var(--green-text);">● 6 Matched</strong><br/><span style="color:var(--text-muted);">6.0 pts</span></div>
+          <div><strong style="color:var(--amber-text);">● 2 Partially Matched</strong><br/><span style="color:var(--text-muted);">1.0 pt</span></div>
+          <div><strong style="color:var(--red-text);">● 2 Missing</strong><br/><span style="color:var(--text-muted);">0.0 pts</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✨ Explainable Match Results (Language Model Analysis)</div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; margin-top:10px; font-size:13px; color:var(--text-body);">
+          <strong style="color:var(--text-dark); display:block; margin-bottom:6px;">AskCareerly Analysis Summary:</strong>
+          <p style="margin-bottom:8px;">
+            Your resume demonstrates solid foundational preparedness for entry-level Web Development, meeting 6 out of 10 core industry requirements (6.0 points for JavaScript, HTML/CSS, Git, Python, REST APIs, and SQL databases). You receive 1.0 point for two Partial Matches (React.js and Database Optimization), which appear in your projects but lack advanced production-level details.
+          </p>
+          <p>
+            Your score is reduced by 30% due to two Missing Skills: <strong>Docker & Containerization</strong> and <strong>AWS Cloud Deployment</strong>. To raise your score to 85%+, prioritize containerization and cloud deployment in your upcoming learning tasks.
+          </p>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">Generated strictly based on O*NET/ESCO matching criteria without altering deterministic scores.</div>
+      </div>
+    </section>
+
+    <!-- 3 Skill Columns -->
+    <section class="grid-3">
+      <!-- Matched -->
+      <div class="card">
+        <div class="card-title" style="color:var(--green-text);">✔ Matched Skills (6 / 10) — 1.0 Point Each</div>
+        <div style="margin-top:8px;">
+          <div class="skill-item">
+            <div><div class="skill-name">1. JavaScript (ES6+)</div><div class="skill-note">Found in experience & projects</div></div>
+            <span class="badge badge-green">Matched</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">2. HTML5 & CSS3</div><div class="skill-note">Found in projects & certifications</div></div>
+            <span class="badge badge-green">Matched</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">3. Git & Version Control</div><div class="skill-note">Found in internship & GitHub</div></div>
+            <span class="badge badge-green">Matched</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">4. Python Programming</div><div class="skill-note">Found in skills & coursework</div></div>
+            <span class="badge badge-green">Matched</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">5. RESTful APIs</div><div class="skill-note">Found in full-stack e-commerce project</div></div>
+            <span class="badge badge-green">Matched</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">6. Relational Databases (SQL)</div><div class="skill-note">Found in MySQL project</div></div>
+            <span class="badge badge-green">Matched</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partial -->
+      <div class="card">
+        <div class="card-title" style="color:var(--amber-text);">⚠ Partially Matched Skills (2 / 10) — 0.5 Points</div>
+        <div style="margin-top:8px;">
+          <div class="skill-item">
+            <div><div class="skill-name">7. React.js & Frontend Frameworks</div><div class="skill-note">Mentioned in projects, needs state architecture depth</div></div>
+            <span class="badge badge-amber">Partial</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">8. Database Optimization</div><div class="skill-note">Basic MySQL mentioned; needs indexing & normalization</div></div>
+            <span class="badge badge-amber">Partial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Missing -->
+      <div class="card">
+        <div class="card-title" style="color:var(--red-text);">✖ Missing Skills (2 / 10) — 0.0 Points</div>
+        <div style="margin-top:8px;">
+          <div class="skill-item">
+            <div><div class="skill-name">9. Docker & Containerization</div><div class="skill-note">No mention of Docker, containers, or Kubernetes</div></div>
+            <span class="badge badge-red">Missing</span>
+          </div>
+          <div class="skill-item">
+            <div><div class="skill-name">10. AWS Cloud Deployment</div><div class="skill-note">No cloud services (AWS EC2, S3, RDS) detected</div></div>
+            <span class="badge badge-red">Missing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-bar">
+      <div style="font-size:13px;">Selected Profile: <strong>Web Development (70% Match)</strong> | Software Engineering (60% Match)</div>
+      <div class="action-bar-buttons">
+        <a href="compare.html" class="btn btn-outline">← Compare Career Suitability</a>
+        <a href="roadmap.html" class="btn btn-primary">Generate Personalized Learning Roadmap →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

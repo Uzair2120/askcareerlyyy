@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskCareerly — User Dashboard & Resume Upload</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/favicon.svg" alt="AskCareerly logo" class="brand-logo" />
+      <div class="brand-title">ASKCAREERLY</div>
+    </a>
+    <nav class="nav-links" id="primaryNav">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="extract.html">Resume Upload</a>
+      <a href="match.html">Skill Matching</a>
+      <a href="compare.html">Career Comparison</a>
+      <a href="roadmap.html">Learning Roadmap</a>
+      <a href="jobs.html">Job Openings</a>
+      <a href="jobs.html#history">Analysis History</a>
+    </nav>
+    <div class="user-area">
+      <div class="user-pill">
+        <div class="avatar">HA</div>
+        <div>
+          <div class="user-name">Hamza Ahmed</div>
+          <div class="user-role">Student (FEST)</div>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">Dashboard / <span>Resume Upload</span></div>
+
+    <div class="page-header">
+      <div>
+        <h1>Welcome back, Hamza! Let's build your career path</h1>
+        <p>Upload your resume and select target career fields to analyze your skill gaps and generate a personalized learning roadmap.</p>
+      </div>
+      <div class="course-badge">
+        Course: <strong>Final Year Project 1</strong> | Coordinator: <strong>Saira Khurram</strong> | <strong>Activity #03</strong>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <section class="grid-4">
+      <div class="kpi-card">
+        <div class="kpi-label">Resume Status</div>
+        <div class="kpi-value" id="kpiResumeStatus">Not Uploaded Yet</div>
+        <div class="kpi-meta" id="kpiResumeMeta">PDF or DOCX up to 10 MB</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Target Careers</div>
+        <div class="kpi-value" id="kpiCareerCount">2 Selected</div>
+        <div class="kpi-meta">Web, Software, Data, Cyber, Mobile, UI/UX</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Roadmap Progress</div>
+        <div class="kpi-value">0% Complete</div>
+        <div class="kpi-meta">Pending initial analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recent Activity</div>
+        <div class="kpi-value">Ready for Analysis</div>
+        <div class="kpi-meta">O*NET & ESCO 60-Skill Engine</div>
+      </div>
+    </section>
+
+    <!-- Step 1 & Step 2 -->
+    <section class="grid-2">
+      <!-- Left: Upload -->
+      <div class="card">
+        <div class="card-title">Step 1: Upload Your Resume</div>
+        <div class="card-sub">Upload your resume in PDF or DOCX format to parse skills, education, projects, and work experience.</div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">📄</div>
+          <h3>Drag & drop your resume file here, or browse files</h3>
+          <p>Supported formats: PDF, DOCX (Max 10MB)</p>
+          <input type="file" id="resumeInput" accept=".pdf,.docx" hidden />
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('resumeInput').click()">
+              Choose Resume File
+            </button>
+            <button type="button" class="btn btn-outline" id="loadSampleBtn">
+              Load Demo Resume (resume_hamza_cs.pdf)
+            </button>
+          </div>
+        </div>
+
+        <div class="alert-banner" id="uploadFeedback">
+          <span>✔</span>
+          <span>System will automatically validate readability, format, and content upon upload.</span>
+        </div>
+      </div>
+
+      <!-- Right: Career Selection -->
+      <div class="card">
+        <div class="card-title">Step 2: Select Target Career Field(s)</div>
+        <div class="card-sub">Select one or more computing fields to evaluate your resume against industry-standard skill profiles.</div>
+
+        <div class="career-grid" id="careerGrid">
+          <label class="career-card selected">
+            <div class="career-card-top">
+              <h4>Web Development</h4>
+              <input type="checkbox" value="Web Development" checked />
+            </div>
+            <div class="tag-list">
+              <span class="tag">Frontend</span>
+              <span class="tag">Backend</span>
+              <span class="tag">Full Stack</span>
+              <span class="tag">Databases</span>
+            </div>
+          </label>
+
+          <label class="career-card selected">
+            <div class="career-card-top">
+              <h4>Software Engineering</h4>
+              <input type="checkbox" value="Software Engineering" checked />
+            </div>
+            <div class="tag-list">
+              <span class="tag">OOP</span>
+              <span class="tag">Algorithms</span>
+              <span class="tag">Architecture</span>
+              <span class="tag">Testing</span>
+            </div>
+          </label>
+
+          <label class="career-card">
+            <div class="career-card-top">
+              <h4>Data Analytics</h4>
+              <input type="checkbox" value="Data Analytics" />
+            </div>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">BI Tools</span>
+              <span class="tag">Statistics</span>
+            </div>
+          </label>
+
+          <label class="career-card">
+            <div class="career-card-top">
+              <h4>Cybersecurity</h4>
+              <input type="checkbox" value="Cybersecurity" />
+            </div>
+            <div class="tag-list">
+              <span class="tag">Network Security</span>
+              <span class="tag">Pen Testing</span>
+              <span class="tag">Audits</span>
+            </div>
+          </label>
+
+          <label class="career-card">
+            <div class="career-card-top">
+              <h4>Mobile App Development</h4>
+              <input type="checkbox" value="Mobile App Development" />
+            </div>
+            <div class="tag-list">
+              <span class="tag">Flutter</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Android / iOS</span>
+            </div>
+          </label>
+
+          <label class="career-card">
+            <div class="career-card-top">
+              <h4>UI/UX Design</h4>
+              <input type="checkbox" value="UI/UX Design" />
+            </div>
+            <div class="tag-list">
+              <span class="tag">Figma</span>
+              <span class="tag">Wireframes</span>
+              <span class="tag">Prototyping</span>
+              <span class="tag">WCAG</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="step-footer">
+          <span style="font-size:12px; color:var(--text-muted);">ⓘ Each profile evaluates 10 O*NET/ESCO-aligned industry core skills.</span>
+          <a href="extract.html" class="btn btn-primary" id="analyzeBtn">Analyze Resume & Match Skills →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskCareerly — Extracted Resume Information</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/favicon.svg" alt="AskCareerly logo" class="brand-logo" />
+      <div class="brand-title">ASKCAREERLY</div>
+    </a>
+    <nav class="nav-links" id="primaryNav">
+      <a href="index.html">Dashboard</a>
+      <a href="extract.html" class="active">Resume Upload</a>
+      <a href="match.html">Skill Matching</a>
+      <a href="compare.html">Career Comparison</a>
+      <a href="roadmap.html">Learning Roadmap</a>
+      <a href="jobs.html">Job Openings</a>
+      <a href="jobs.html#history">Analysis History</a>
+    </nav>
+    <div class="user-area">
+      <div class="user-pill">
+        <div class="avatar">HA</div>
+        <div>
+          <div class="user-name">Hamza Ahmed</div>
+          <div class="user-role">Student (FEST)</div>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">Dashboard / Resume Upload / <span>Information Extraction</span></div>
+
+    <div class="page-header">
+      <div>
+        <h1>Extracted Resume Information</h1>
+        <p>NLP Natural Language Processing successfully extracted text and structured sections from your resume.</p>
+      </div>
+      <div class="course-badge">
+        Course: <strong>Final Year Project 1</strong> | Coordinator: <strong>Saira Khurram</strong> | <strong>Activity #03</strong>
+      </div>
+    </div>
+
+    <div class="alert-banner" style="margin-bottom:18px;">
+      <span>✔</span>
+      <span>File "<strong id="extractedFileName">resume_hamza_cs.pdf</strong>" (PDF, 124 KB) uploaded and successfully parsed. Content validated.</span>
+    </div>
+
+    <section class="grid-extract">
+      <!-- Column 1: File Summary -->
+      <div class="card" style="text-align:center;">
+        <div class="card-title" style="text-align:left;">File Summary</div>
+        <div style="margin:18px auto; width:130px; height:165px; border:1px solid var(--border); border-radius:10px; background:#f8fafc; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;">
+          <span class="badge badge-red" style="position:absolute; top:10px; right:10px;">PDF</span>
+          <div style="font-size:38px;">📑</div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">Hamza Ahmed CV</div>
+        </div>
+        <div style="font-weight:700; color:var(--text-dark); font-size:14px;" id="summaryFileName">resume_hamza_cs.pdf</div>
+        <div style="font-size:12px; color:var(--text-muted); margin:4px 0 14px;">Size: 124 KB | Pages: 1 | Format: PDF</div>
+        <div style="text-align:left; font-size:12.5px; border-top:1px solid var(--border); padding-top:12px;">
+          <div style="margin-bottom:8px;"><strong>Parsed Status:</strong> <span style="color:var(--green-text); font-weight:700;">100% Complete</span></div>
+          <div><strong>Sections Identified:</strong><br/>5 (Skills, Education, Experience, Projects, Certifications)</div>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-sm" style="margin-top:16px; width:100%;">↻ Re-upload different file</a>
+      </div>
+
+      <!-- Column 2: Skills & Education -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card">
+          <div class="card-title">✦ Extracted Skills (Normalized Vocabulary)</div>
+          <div style="margin-top:12px;">
+            <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Programming</div>
+            <div class="tag-list" style="margin-bottom:12px;">
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">SQL</span>
+            </div>
+
+            <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Frameworks & Libraries</div>
+            <div class="tag-list" style="margin-bottom:12px;">
+              <span class="tag">React.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">Node.js</span>
+            </div>
+
+            <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Tools & Databases</div>
+            <div class="tag-list" style="margin-bottom:12px;">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">REST APIs</span>
+            </div>
+
+            <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Concepts</div>
+            <div class="tag-list">
+              <span class="tag">Object-Oriented Programming (OOP)</span>
+              <span class="tag">Data Structures</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🎓 Education</div>
+          <div style="margin-top:10px;">
+            <div style="font-weight:700; color:var(--text-dark); font-size:14px;">Bachelor of Science in Computer Science (BSCS)</div>
+            <div style="font-size:13px; color:var(--text-body);">Faculty of Engineering Sciences and Technology (FEST)</div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">Expected Graduation: 2026 | CGPA: 3.65 / 4.0</div>
+            <div style="font-size:12.5px;"><strong>Key Courses:</strong> Web Engineering, Database Systems, Software Engineering, Data Structures</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Projects, Experience, Certifications -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card">
+          <div class="card-title">📁 Projects</div>
+          <div style="margin-top:10px; font-size:13px;">
+            <div style="margin-bottom:12px;">
+              <strong style="color:var(--text-dark);">1. Full-Stack E-Commerce Web Application</strong>
+              <p style="color:var(--text-muted); font-size:12.5px; margin-top:2px;">Built responsive frontend with React, Node.js/Express backend, and MySQL database. Integrated payment simulation and RESTful APIs.</p>
+            </div>
+            <div>
+              <strong style="color:var(--text-dark);">2. Task Management & Kanban Board</strong>
+              <p style="color:var(--text-muted); font-size:12.5px; margin-top:2px;">Developed collaborative task organizer using React, Node.js, Express, and JWT authentication; implemented drag-and-drop.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💼 Work & Internship Experience</div>
+          <div style="margin-top:10px; font-size:13px;">
+            <div style="margin-bottom:10px;">
+              <div class="exp-header">
+                <strong style="color:var(--text-dark);">Software Engineering Intern | Tech Solutions Ltd.</strong>
+                <span style="font-size:11.5px; color:var(--text-muted);">Jun 2025 – Aug 2025</span>
+              </div>
+              <p style="color:var(--text-muted); font-size:12.5px;">Contributed to frontend bug fixes, API endpoint testing, and version control using Git.</p>
+            </div>
+            <div>
+              <div class="exp-header">
+                <strong style="color:var(--text-dark);">Freelance Web Developer | Upwork</strong>
+                <span style="font-size:11.5px; color:var(--text-muted);">2024 – Present</span>
+              </div>
+              <p style="color:var(--text-muted); font-size:12.5px;">Designed responsive websites using HTML, CSS, JavaScript, and Tailwind CSS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🏅 Certifications</div>
+          <div class="tag-list" style="margin-top:10px;">
+            <span class="tag">Meta Front-End Developer Certificate</span>
+            <span class="tag">Responsive Web Design (freeCodeCamp)</span>
+            <span class="tag">Python for Everybody (Coursera)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-bar">
+      <div style="font-size:13px;">Target Careers Selected: <strong id="selectedCareersLabel">Web Development, Software Engineering</strong></div>
+      <a href="match.html" class="btn btn-primary">Proceed to Skill Matching & Score Calculation →</a>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskCareerly — Personalized Learning Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/favicon.svg" alt="AskCareerly logo" class="brand-logo" />
+      <div class="brand-title">ASKCAREERLY</div>
+    </a>
+    <nav class="nav-links" id="primaryNav">
+      <a href="index.html">Dashboard</a>
+      <a href="extract.html">Resume Upload</a>
+      <a href="match.html">Skill Matching</a>
+      <a href="compare.html">Career Comparison</a>
+      <a href="roadmap.html" class="active">Learning Roadmap</a>
+      <a href="jobs.html">Job Openings</a>
+      <a href="jobs.html#history">Analysis History</a>
+    </nav>
+    <div class="user-area">
+      <div class="user-pill">
+        <div class="avatar">HA</div>
+        <div>
+          <div class="user-name">Hamza Ahmed</div>
+          <div class="user-role">Student (FEST)</div>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">Dashboard / <span>Learning Roadmap</span></div>
+
+    <div class="page-header">
+      <div>
+        <h1>Personalized Learning Roadmap — Web Development</h1>
+        <p>Step-by-step learning path targeted to bridge your missing and partially matched skills (Docker, AWS, React State, Database Optimization).</p>
+      </div>
+      <div class="course-badge">
+        Course: <strong>Final Year Project 1</strong> | Coordinator: <strong>Saira Khurram</strong> | <strong>Activity #03</strong>
+      </div>
+    </div>
+
+    <!-- Progress Header Card -->
+    <section class="card" style="margin-bottom:20px;">
+      <div class="grid-2" style="align-items:center;">
+        <div class="roadmap-progress-row">
+          <div class="ring-wrap" style="width:86px; height:86px;">
+            <svg width="86" height="86">
+              <circle cx="43" cy="43" r="35" stroke="#e2e8f0" stroke-width="8" fill="none" />
+              <circle id="roadmapRing" cx="43" cy="43" r="35" stroke="#0d9488" stroke-width="8" fill="none"
+                stroke-dasharray="219.8" stroke-dashoffset="131.88" stroke-linecap="round" />
+            </svg>
+            <span class="ring-text" id="roadmapPercentText" style="font-size:18px;">40%</span>
+          </div>
+          <div style="flex:1; width:100%;">
+            <div style="font-size:16px; font-weight:700; color:var(--text-dark); font-family:var(--font-display);" id="roadmapCountText">
+              40% Complete (4 of 10 Tasks Completed)
+            </div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">
+              Completed: <strong id="doneCount">4</strong> | Remaining: <strong id="todoCount">6</strong>
+            </div>
+            <div style="height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+              <div id="roadmapProgressBar" style="width:40%; height:100%; background:var(--primary); transition:0.3s;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-meta-grid">
+          <div>
+            <span style="color:var(--text-muted);">Active Target</span><br/>
+            <strong style="color:var(--text-dark);">Web Developer Profile</strong>
+          </div>
+          <div>
+            <span style="color:var(--text-muted);">Estimated Time</span><br/>
+            <strong style="color:var(--text-dark);">4 Weeks (10–12 hrs/week)</strong>
+          </div>
+          <div class="roadmap-meta-full">
+            <span style="color:var(--text-muted);">Curated Resource Sources:</span>
+            <strong style="color:var(--text-dark);">Docker Docs, AWS Academy, freeCodeCamp, MDN Web Docs</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Task Table -->
+    <section class="card">
+      <div class="table-wrap">
+        <table id="roadmapTable">
+          <thead>
+            <tr>
+              <th style="width:42px;">Done</th>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Topic</th>
+              <th>Mini-Project</th>
+              <th>Resources</th>
+              <th>Completed / Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-completed">
+              <td data-label="Done"><input type="checkbox" class="task-check" checked /></td>
+              <td data-label="Task"><strong>01. Core JavaScript & DOM Manipulation</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Foundational</span></td>
+              <td data-label="Status"><span class="badge badge-green status-pill">Completed</span></td>
+              <td data-label="Topic">ES6+, Async/Await, Fetch API</td>
+              <td data-label="Mini-Project">Interactive Portfolio & Dynamic Calculator</td>
+              <td data-label="Resources">MDN Docs & freeCodeCamp</td>
+              <td data-label="Completed" class="date-cell">Dec 12, 2026</td>
+            </tr>
+            <tr class="row-completed">
+              <td data-label="Done"><input type="checkbox" class="task-check" checked /></td>
+              <td data-label="Task"><strong>02. Advanced React State Management</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Partial Skill: React.js</span></td>
+              <td data-label="Status"><span class="badge badge-green status-pill">Completed</span></td>
+              <td data-label="Topic">Hooks, Context API, Custom Hooks</td>
+              <td data-label="Mini-Project">Stateful E-Commerce Cart with Context API</td>
+              <td data-label="Resources">React Docs & Frontend Masters</td>
+              <td data-label="Completed" class="date-cell">Dec 15, 2026</td>
+            </tr>
+            <tr class="row-completed">
+              <td data-label="Done"><input type="checkbox" class="task-check" checked /></td>
+              <td data-label="Task"><strong>03. Git Branching, Pull Requests & Collab</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Foundational</span></td>
+              <td data-label="Status"><span class="badge badge-green status-pill">Completed</span></td>
+              <td data-label="Topic">Feature branches, PR reviews, merge conflicts</td>
+              <td data-label="Mini-Project">Open-source contribution simulation with team</td>
+              <td data-label="Resources">GitHub Learning Lab</td>
+              <td data-label="Completed" class="date-cell">Dec 18, 2026</td>
+            </tr>
+            <tr class="row-completed">
+              <td data-label="Done"><input type="checkbox" class="task-check" checked /></td>
+              <td data-label="Task"><strong>04. SQL Schema Design & Joins</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Foundational</span></td>
+              <td data-label="Status"><span class="badge badge-green status-pill">Completed</span></td>
+              <td data-label="Topic">3NF Normalization, Inner/Left Joins</td>
+              <td data-label="Mini-Project">Relational Database Design for Blog Platform</td>
+              <td data-label="Resources">MySQL Official Tutorial</td>
+              <td data-label="Completed" class="date-cell">Dec 20, 2026</td>
+            </tr>
+            <tr class="row-progress">
+              <td data-label="Done"><input type="checkbox" class="task-check" /></td>
+              <td data-label="Task"><strong>05. Docker & Containerization Basics</strong><br/><span style="font-size:11.5px; color:var(--red-text); font-weight:600;">Missing Skill: Docker — PRIORITY: HIGH</span></td>
+              <td data-label="Status"><span class="badge badge-amber status-pill">In Progress</span></td>
+              <td data-label="Topic">Dockerfiles, Images, Containers, Port Mapping</td>
+              <td data-label="Mini-Project">Containerize Express/React Web App with Dockerfile</td>
+              <td data-label="Resources">Docker Docs & freeCodeCamp</td>
+              <td data-label="Action" class="date-cell"><button type="button" class="btn btn-outline btn-sm mark-btn">Mark Complete</button></td>
+            </tr>
+            <tr>
+              <td data-label="Done"><input type="checkbox" class="task-check" /></td>
+              <td data-label="Task"><strong>06. Multi-Container Orchestration (Docker Compose)</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Missing Skill: Docker</span></td>
+              <td data-label="Status"><span class="badge badge-gray status-pill">To Do</span></td>
+              <td data-label="Topic">Docker Compose, multi-service setup (React + Node + MySQL)</td>
+              <td data-label="Mini-Project">Compose multi-service stack with persistent volume</td>
+              <td data-label="Resources">Docker Compose Guide</td>
+              <td data-label="Action" class="date-cell"><button type="button" class="btn btn-outline btn-sm mark-btn">Mark Complete</button></td>
+            </tr>
+            <tr>
+              <td data-label="Done"><input type="checkbox" class="task-check" /></td>
+              <td data-label="Task"><strong>07. AWS Cloud Deployment (EC2 & S3)</strong><br/><span style="font-size:11.5px; color:var(--red-text); font-weight:600;">Missing Skill: AWS Cloud — PRIORITY: HIGH</span></td>
+              <td data-label="Status"><span class="badge badge-gray status-pill">To Do</span></td>
+              <td data-label="Topic">AWS EC2 instances, S3 static hosting, IAM permissions</td>
+              <td data-label="Mini-Project">Deploy full-stack app on AWS EC2 with reverse proxy</td>
+              <td data-label="Resources">AWS Academy / Tutorial</td>
+              <td data-label="Action" class="date-cell"><button type="button" class="btn btn-outline btn-sm mark-btn">Mark Complete</button></td>
+            </tr>
+            <tr>
+              <td data-label="Done"><input type="checkbox" class="task-check" /></td>
+              <td data-label="Task"><strong>08. Database Optimization & Indexing</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Partial Skill: SQL</span></td>
+              <td data-label="Status"><span class="badge badge-gray status-pill">To Do</span></td>
+              <td data-label="Topic">Index creation, query execution plans, normalization</td>
+              <td data-label="Mini-Project">Optimize MySQL queries & measure speed gains</td>
+              <td data-label="Resources">High Performance MySQL</td>
+              <td data-label="Action" class="date-cell"><button type="button" class="btn btn-outline btn-sm mark-btn">Mark Complete</button></td>
+            </tr>
+            <tr>
+              <td data-label="Done"><input type="checkbox" class="task-check" /></td>
+              <td data-label="Task"><strong>09. Automated CI/CD Pipeline Setup</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Cloud & DevOps Readiness</span></td>
+              <td data-label="Status"><span class="badge badge-gray status-pill">To Do</span></td>
+              <td data-label="Topic">GitHub Actions workflows, automated build & test</td>
+              <td data-label="Mini-Project">Configure auto-deploy pipeline on push to main</td>
+              <td data-label="Resources">GitHub Actions Docs</td>
+              <td data-label="Action" class="date-cell"><button type="button" class="btn btn-outline btn-sm mark-btn">Mark Complete</button></td>
+            </tr>
+            <tr>
+              <td data-label="Done"><input type="checkbox" class="task-check" /></td>
+              <td data-label="Task"><strong>10. Web Application Security & HTTPS</strong><br/><span style="font-size:11.5px; color:var(--text-muted);">Production Hardening</span></td>
+              <td data-label="Status"><span class="badge badge-gray status-pill">To Do</span></td>
+              <td data-label="Topic">JWT security, CORS, XSS/CSRF prevention, SSL</td>
+              <td data-label="Mini-Project">Audit REST API endpoints & enable HTTPS</td>
+              <td data-label="Resources">OWASP Web Security Guide</td>
+              <td data-label="Action" class="date-cell"><button type="button" class="btn btn-outline btn-sm mark-btn">Mark Complete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="action-bar">
+      <div style="font-size:12.5px; color:var(--text-muted);">Progress updates save automatically to SQLite database (simulated in browser storage).</div>
+      <div class="action-bar-buttons">
+        <button type="button" class="btn btn-outline" onclick="window.print()">Download Roadmap PDF</button>
+        <a href="jobs.html" class="btn btn-primary">Upload Updated Resume to Re-evaluate →</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
